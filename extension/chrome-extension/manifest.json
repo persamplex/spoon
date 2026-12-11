@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Spoon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Minimal browser executor",
   "permissions": [
     "activeTab",
@@ -19,5 +19,6 @@
   },
   "action": {
     "default_popup": "popup.html"
-  }
+  },
+  "update_url": "https://github.com/persamplex/spoon/releases/latest/download/updates.xml"
 }
