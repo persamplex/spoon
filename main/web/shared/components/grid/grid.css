@@ -1,0 +1,130 @@
+spoon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-width)), var(--card-width)));
+  grid-auto-rows: var(--card-height);
+  gap: var(--grid-gap, 24px);
+  justify-content: center;
+  align-items: stretch;
+  justify-items: center;
+}
+spoon-grid > * { min-width: 0; min-height: 0; }
+spoon-grid[center] { justify-items: center; }
+@media (max-width: 760px) {
+  spoon-grid { gap: 16px; }
+}
+
+spoon-grid[align="left"] { justify-content:start; justify-items:start; }
+spoon-grid[align="right"] { justify-content:end; justify-items:end; }
+
+spoon-grid[layout="stack"] { grid-template-columns:minmax(0,var(--card-width)); grid-auto-rows:auto; }
+
+/* Explicit asymmetric dashboard layout; standard grids remain unchanged. */
+spoon-grid[layout="asymmetric"] {
+  width: min(100%, calc(var(--card-width) * 2));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: minmax(0, 3fr) minmax(0, 5fr);
+  grid-auto-rows: auto;
+  height: var(--card-height);
+  margin-inline: auto;
+}
+spoon-grid[layout="asymmetric"] > spoon-card {
+  height: 100%;
+  max-width: none;
+  box-shadow: 0 3px 8px rgba(4,17,30,.32);
+}
+spoon-grid[layout="asymmetric"] > :first-child { grid-row: span 2; }
+@media (max-width: 600px) {
+  spoon-grid[layout="asymmetric"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(140px, auto);
+    height: auto;
+  }
+  spoon-grid[layout="asymmetric"] > :first-child { grid-row: auto; min-height: 240px; }
+}
+
+spoon-grid[layout="sidebar"] {
+  width:min(100%,calc(var(--card-width)*1.6));
+  grid-template-columns:max-content minmax(0,1fr);
+  grid-template-rows:var(--card-height);
+  grid-auto-rows:auto;
+  margin-inline:auto;
+  gap:var(--grid-gap,16px);
+}
+spoon-grid[layout="sidebar"] > spoon-card { max-width:none; height:100%; }
+
+spoon-grid[layout="sidebar"] > spoon-card > :is(.spoon-section-heading,.spoon-section-content) {
+  inline-size:100%; min-inline-size:0; text-align:start;
+}
+
+/* Sidebar views use normal page scrolling on phones. */
+@media (max-width:620px), (max-height:480px) and (pointer:coarse) {
+  body:has(spoon-grid[layout="sidebar"]) {
+    --sidebar-viewport-top:max(var(--padding-default),env(safe-area-inset-top));
+    place-items:start center;
+    padding-block:var(--sidebar-viewport-top) var(--spoon-dock-reserve);
+    padding-inline:max(var(--padding-default),env(safe-area-inset-left)) max(var(--padding-default),env(safe-area-inset-right));
+  }
+  spoon-grid[layout="sidebar"] {
+    grid-template-rows:auto;
+    align-items:start;
+    gap:6px;
+  }
+  spoon-grid[layout="sidebar"] > spoon-card {
+    height:auto;
+    align-content:start;
+    padding-block:var(--padding-default);
+    box-shadow:var(--spoon-crystal-shine), inset 0 0 0 1px var(--spoon-crystal-rim);
+    /* Match both body insets so an empty page doesn't create a scroll range. */
+    min-block-size:max(0px,calc(100vh - var(--sidebar-viewport-top) - var(--spoon-dock-reserve)));
+    min-block-size:max(0px,calc(100dvh - var(--sidebar-viewport-top) - var(--spoon-dock-reserve)));
+  }
+  spoon-grid[layout="sidebar"] > spoon-card > h1[slot="title"] {
+    justify-self:start;
+    text-align:start;
+    font-size:clamp(1.25rem,5vw,1.5rem);
+    line-height:1.2;
+    letter-spacing:-.03em;
+  }
+}
+
+/* Local card anatomy: compact heading/body/actions in document order. */
+.spoon-card-stack {
+  display:grid;
+  align-content:start;
+  gap:var(--spoon-space-1);
+  min-inline-size:0;
+}
+
+/* Compact footer actions beside one another when space allows. */
+.spoon-card-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:var(--spoon-space-1);
+  min-inline-size:0;
+}
+.spoon-card-actions > * {
+  flex:0 1 auto;
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+
+/* Align shrinkable content with a bounded badge or action track. */
+.spoon-action-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) fit-content(55%);
+  align-items:var(--spoon-action-align,center);
+  gap:var(--spoon-action-gap,var(--spoon-space-2));
+  min-inline-size:0;
+}
+.spoon-action-layout > :is(:first-child,.spoon-action-end) {
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+.spoon-action-layout > .spoon-action-end { justify-self:end; max-inline-size:100%; }
+@container spoon-card (max-width:380px) {
+  .spoon-action-layout[data-stack-actions] { grid-template-columns:minmax(0,1fr); }
+  .spoon-action-layout[data-stack-actions] > .spoon-action-end { justify-self:stretch; }
+}

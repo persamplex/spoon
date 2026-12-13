@@ -1,0 +1,45 @@
+spoon-ambient {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 82% 74%,color-mix(in srgb,var(--glow2) 23%,transparent),transparent 58%);
+}
+spoon-ambient::before {
+  content:"";
+  position:absolute;
+  inline-size:min(100%,52rem);
+  block-size:min(85%,36rem);
+  inset-inline-start:5%;
+  inset-block-start:5%;
+  background:radial-gradient(ellipse,color-mix(in srgb,var(--glow) 58%,transparent),transparent 70%);
+}
+@keyframes ocean-current {
+  from { transform:translate3d(-9%,-12%,0); }
+  to { transform:translate3d(27%,20%,0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  spoon-ambient::before { animation:ocean-current 9s ease-in-out infinite alternate; }
+  html[data-background] spoon-ambient::before { animation-play-state:paused; }
+}
+
+/* Keep the phone's central reading area calm; drift a smaller light at its edge. */
+@media (max-width:620px), (max-height:480px) and (pointer:coarse) {
+  spoon-ambient {
+    background:radial-gradient(ellipse at 94% 82%,color-mix(in srgb,var(--glow2) 12%,transparent),transparent 46%);
+  }
+  spoon-ambient::before {
+    inline-size:min(72%,18rem);
+    block-size:min(66%,24rem);
+    inset-inline-start:57%;
+    inset-block-start:17%;
+    background:radial-gradient(ellipse,color-mix(in srgb,var(--glow) 39%,transparent),transparent 70%);
+  }
+  @keyframes ocean-current-edge {
+    from { transform:translate3d(8%,-20%,0); }
+    to { transform:translate3d(-17%,34%,0); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    spoon-ambient::before { animation-name:ocean-current-edge; }
+  }
+}

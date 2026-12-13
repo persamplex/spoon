@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoon Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <main>
+    <header class="studio-header" tabindex="0" aria-label="Studio controls" aria-describedby="studio-move-help" title="Drag to move Studio">
+      <h1>Spoon Studio</h1>
+      <span id="studio-move-help" hidden>Use the arrow keys to move Studio.</span>
+      <button type="button" id="workflow-open" hidden>Workflow</button>
+      <button type="button" id="studio-copy-log" aria-label="Copy log" title="Copy log">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+          <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5H4A1.5 1.5 0 0 0 2.5 5v5.5"/>
+        </svg>
+      </button>
+      <button type="button" id="studio-minimize" aria-label="Minimize Studio" aria-pressed="false">−</button>
+      <button type="button" id="studio-close" aria-label="Close Studio">×</button>
+    </header>
+    <div id="studio-body">
+      <section aria-label="Studio details">
+        <dl>
+          <div><dt>Current site</dt><dd id="studio-site">Checking site…</dd></div>
+          <div><dt>Current session</dt><dd id="studio-session">Checking session…</dd></div>
+        </dl>
+        <p id="studio-status" role="status"></p>
+      </section>
+      <details class="studio-panel model-panel" id="studio-models" hidden>
+        <summary data-step="1">Models</summary>
+        <header class="studio-view-header" id="model-nav">
+          <nav aria-label="Studio location"><ol></ol></nav>
+          <button type="button" class="studio-collapse" aria-label="Collapse models">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 10 8 6.5 11.5 10"/></svg>
+          </button>
+        </header>
+        <div class="studio-panel-body model-body">
+          <div id="model-overview">
+            <p id="model-empty">No models saved for this site.</p>
+            <ul id="model-list" aria-label="Models on this site"></ul>
+            <button type="button" id="model-add">Add model</button>
+          </div>
+          <div id="model-detail" hidden>
+            <p id="model-current-state" class="model-meta"></p>
+            <p id="model-status" role="status"></p>
+            <ol class="capture-trace" id="model-trace" aria-label="Recorded steps"></ol>
+            <div id="model-controls">
+              <div class="studio-action-pair" id="model-steps">
+                <button type="button" id="model-record">Record</button>
+                <button type="button" id="model-finish" class="element-primary" hidden>Save steps</button>
+                <button type="button" id="model-stop" hidden>Cancel</button>
+                <button type="button" id="model-test">Test steps</button>
+                <button type="button" id="model-continue" class="element-primary" aria-label="Continue to chat elements" hidden>Continue</button>
+              </div>
+              <div class="studio-actions model-actions" id="model-manage" role="group" aria-label="Manage model">
+                <button type="button" id="model-edit">Edit</button>
+                <button type="button" id="model-repeat" aria-label="Record again">Re-record</button>
+                <button type="button" id="model-remove">Remove</button>
+                <button type="button" id="model-publish" hidden>Publish model</button>
+                <button type="button" id="model-unpublish" hidden>Stop serving</button>
+              </div>
+            </div>
+            <div id="model-remove-confirm" role="group" aria-labelledby="model-remove-label" hidden>
+              <p id="model-remove-label"></p>
+              <div class="studio-actions model-actions">
+                <button type="button" id="model-remove-yes">Remove model</button>
+                <button type="button" id="model-remove-no">Cancel removal</button>
+              </div>
+            </div>
+          </div>
+          <form id="model-form" hidden>
+            <label for="model-name">Model name</label>
+            <input id="model-name" maxlength="60" required autocomplete="off">
+            <fieldset id="model-selection" class="model-choices">
+              <legend>Selection method</legend>
+              <label class="model-choice"><input type="radio" name="model-mode" value="recorded" required checked><span>Recorded selection</span></label>
+              <label class="model-choice"><input type="radio" name="model-mode" value="none"><span>No model selection</span></label>
+            </fieldset>
+            <div class="studio-actions model-actions">
+              <button type="submit" id="model-save">Save model</button>
+              <button type="button" id="model-cancel">Cancel</button>
+            </div>
+          </form>
+          <p id="model-error" role="status"></p>
+        </div>
+      </details>
+      <details class="studio-panel" id="studio-elements" hidden>
+        <summary data-step="2">Chat elements</summary>
+        <header class="studio-view-header">
+          <nav aria-label="Studio location"><ol></ol></nav>
+          <button type="button" class="studio-collapse" aria-label="Collapse chat elements">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 10 8 6.5 11.5 10"/></svg>
+          </button>
+        </header>
+        <div class="studio-panel-body">
+          <ul id="element-list" aria-label="Chat elements on this site"></ul>
+          <div id="element-validation">
+            <div class="studio-action-pair">
+              <button type="button" id="element-validate" class="element-primary">Validation</button>
+              <span id="element-validation-result" role="status" hidden></span>
+            </div>
+            <ul id="element-checks" aria-label="Validation results" hidden></ul>
+          </div>
+          <div id="element-detail" hidden>
+            <p id="element-current" class="model-meta"></p>
+            <p id="element-instruction" tabindex="-1"></p>
+            <div class="studio-actions">
+              <button type="button" id="element-capture" class="element-primary">Capture</button>
+              <button type="button" id="element-test" class="element-primary">Test</button>
+              <button type="button" id="element-pick" class="element-primary" hidden>Save element</button>
+              <button type="button" id="element-stop" hidden>Stop</button>
+              <button type="button" id="element-repeat">Recapture</button>
+            </div>
+            <div class="studio-actions" id="element-picker-tools" hidden aria-label="Adjust highlighted element" role="group">
+              <button type="button" id="element-parent" disabled>Parent</button>
+              <button type="button" id="element-child" disabled>Child</button>
+              <button type="button" id="element-lock" disabled>Lock</button>
+            </div>
+          </div>
+          <p id="element-status" role="status"></p>
+          <ol class="capture-trace" id="element-trace" aria-label="Recorded steps"></ol>
+        </div>
+      </details>
+      <details class="studio-panel" id="studio-workflow" hidden>
+        <summary>Workflow</summary>
+        <header class="studio-view-header">
+          <nav aria-label="Studio location"><ol></ol></nav>
+          <button type="button" class="studio-collapse" aria-label="Back to Studio">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 10 8 6.5 11.5 10"/></svg>
+          </button>
+        </header>
+        <div class="studio-panel-body">
+          <p class="model-meta">Test applies recorded settings here. Manual steps block the run.</p>
+          <ol id="workflow-steps" aria-label="Workflow steps"></ol>
+          <div class="studio-actions">
+            <button type="button" id="workflow-record" class="element-primary">Record workflow</button>
+            <button type="button" id="workflow-save" class="element-primary" hidden>Save workflow</button>
+            <button type="button" id="workflow-stop" hidden>Cancel</button>
+            <button type="button" id="workflow-test">Test workflow</button>
+          </div>
+          <p id="workflow-status" role="status"></p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

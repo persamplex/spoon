@@ -1,0 +1,37 @@
+<section class="activity-preview" aria-label="Logs">
+  <div data-trace-list>
+    <div class="activity-intro spoon-action-layout">
+      <div><h3>Operations</h3><p>Browse the last 50 requests. A full Trace ID can find an older request.</p></div>
+      <button type="button" class="spoon-action-end" data-trace-refresh aria-label="Refresh">
+        <span class="trace-refresh-label">Refresh</span>
+        <span class="trace-refresh-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M4.6 9a8 8 0 0 1 13.2-3.1L20 10M4 14l2.2 4.1A8 8 0 0 0 19.4 15"/></svg>
+        </span>
+      </button>
+    </div>
+    <div class="trace-controls">
+      <label>Trace ID<input type="search" data-trace-filter maxlength="32" spellcheck="false" placeholder="Enter a Trace ID"></label>
+      <div data-trace-sort></div>
+    </div>
+    <p data-trace-message role="status"></p>
+    <table class="trace-table" hidden>
+      <thead><tr><th>Operation</th><th>Status</th><th class="trace-time-column">Time</th><th>Trace ID</th></tr></thead>
+      <tbody data-trace-rows></tbody>
+    </table>
+    <nav class="trace-pager" aria-label="Log pages" data-trace-pager hidden>
+      <button type="button" aria-label="Previous" aria-disabled="true" data-trace-prev>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m9.5 4-4 4 4 4"/></svg>
+      </button>
+      <span data-trace-page role="status"></span>
+      <button type="button" aria-label="Next" aria-disabled="true" data-trace-next>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6.5 4 4 4-4 4"/></svg>
+      </button>
+    </nav>
+  </div>
+  <section class="trace-detail" data-trace-detail hidden aria-label="Trace details">
+    <h3 data-detail-title tabindex="-1">Request trace</h3>
+    <p data-detail-id></p>
+    <p data-detail-summary role="status"></p>
+    <ol data-detail-steps></ol>
+  </section>
+</section>

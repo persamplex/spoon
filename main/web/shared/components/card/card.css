@@ -1,0 +1,55 @@
+/* From Uiverse.io by Codewithvinay - https://uiverse.io/Codewithvinay/orange-earwig-38
+MIT License, Copyright (c) Codewithvinay (Anonymous) */
+/* Clear Crystal takes its fill entirely from the Ocean page backdrop. */
+:root {
+  --spoon-crystal-opaque: linear-gradient(125deg,#0b304b,#04111e 50%,#294462);
+  --spoon-crystal-card: transparent;
+  --spoon-crystal-rim: color-mix(in srgb,var(--ink) 35%,transparent);
+  --spoon-crystal-shine: inset 0 1px color-mix(in srgb,var(--ink) 16%,transparent);
+}
+@supports (color:color-mix(in srgb,black,white)) {
+  :root {
+    --spoon-crystal-opaque: linear-gradient(125deg,color-mix(in srgb,var(--glow) 39%,var(--bg)),var(--bg) 50%,color-mix(in srgb,var(--accent) 23%,var(--bg)));
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  :root { --spoon-crystal-card:var(--bg); }
+}
+spoon-card {
+  border-radius: var(--radius, var(--radius-card));
+  background: var(--spoon-crystal-card);
+  box-shadow: var(--spoon-crystal-shine), inset 0 0 0 1px var(--spoon-crystal-rim);
+  position: relative;
+  container-type: inline-size;
+  container-name: spoon-card;
+  display:grid; gap:var(--stack-gap,18px);
+  color: var(--ink);
+  box-sizing:border-box; width:100%; max-width:var(--card-width); height:var(--card-height); min-height:0; overflow:auto; align-content:safe center; grid-template-columns:minmax(0,1fr);
+  padding: clamp(20px, 5vw, 52px) clamp(var(--padding-default), 4vw, var(--padding-card));
+}
+spoon-card [slot="eyebrow"], spoon-card [slot="caption"] { color:var(--muted); font-size:11px; letter-spacing:.08em; }
+spoon-card [slot="title"] { margin:0; font-size:clamp(28px, 20cqi, 100px); line-height:1; letter-spacing:-.085em; }
+spoon-card [slot="title"] span { color:var(--accent); }
+spoon-card [slot="description"] { margin:0 0 10px; color:var(--muted); font-size:clamp(13px, 3.8cqi, 15px); }
+@media(max-width:600px),(max-height:650px) { spoon-card { padding:36px var(--padding-default); } }
+
+
+
+
+spoon-card > * { min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+spoon-card :is(img,video,canvas,svg) { max-inline-size:100%; height:auto; }
+@container spoon-card (max-width: 320px) {
+  spoon-card [slot="title"] { letter-spacing:-.055em; }
+  spoon-card [slot="description"] { margin-bottom:4px; }
+}
+
+
+
+spoon-card[size="content"] { height:auto; padding-block:var(--padding-card); }
+
+/* Default two-axis content alignment; explicit overrides remain available. */
+spoon-card { justify-items:center; align-items:center; align-content:safe center; text-align:center; }
+spoon-card[align="left"] { justify-items:start; text-align:left; }
+spoon-card[align="right"] { justify-items:end; text-align:right; }
+spoon-card[valign="top"] { align-content:start; align-items:start; }
+spoon-card[valign="bottom"] { align-content:safe end; align-items:end; }

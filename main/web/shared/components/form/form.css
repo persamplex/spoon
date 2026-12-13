@@ -1,0 +1,46 @@
+@import url("./panel-ghost.css");
+/* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/tame-sloth-39
+MIT License, Copyright (c) Praashoo7 (Prashant) */
+.spoon-form .spoon-input {
+  border: none;
+  outline: none;
+  border-radius: var(--radius, var(--radius-control));
+  padding: var(--padding, var(--padding-default));
+  background-color: color-mix(in srgb, var(--bg) 75%, var(--glow) 25%);
+  color: var(--ink);
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  box-shadow: inset 2px 5px 10px rgba(0,0,0,0.3);
+  transition: 300ms ease-in-out !important;
+}
+.spoon-form .spoon-input::placeholder { color: var(--muted); }
+.spoon-form .spoon-input:focus {
+  background-color: color-mix(in srgb, var(--bg) 55%, var(--glow) 45%);
+  transform: scale(1.05);
+  box-shadow: -13px -13px 100px color-mix(in srgb, var(--glow2) 45%, transparent);
+}
+.spoon-form { display:grid; gap:12px; text-align:left; width:100%; }
+.spoon-form button { font:inherit; border:1px solid #ffffff30; border-radius:var(--radius, var(--radius-control)); padding:var(--padding, var(--padding-default)); color:var(--ink); background:#ffffff0d; }
+.spoon-form button { cursor:pointer; color:var(--accent); transition:background .2s,transform .2s; }
+.spoon-form button:hover { background:#ffffff20; transform:translateY(-1px); }
+.spoon-form button:disabled { opacity:.5; }
+.spoon-form p { margin:0; color:var(--muted); }
+
+.spoon-form { min-inline-size:0; grid-template-columns:minmax(0,1fr); }
+.spoon-form > * { min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+@container spoon-card (max-width: 320px) {
+  .spoon-form { gap:8px; font-size:clamp(14px,5cqi,16px); }
+  .spoon-form .spoon-input, .spoon-form button { padding:clamp(8px,4cqi,16px); }
+}
+
+.spoon-form { text-align:center; }
+.spoon-form[align="left"] { text-align:left; }
+.spoon-form[align="right"] { text-align:right; }
+
+.spoon-form[layout="inline"] { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+.spoon-form[layout="inline"] > button { white-space:nowrap; }
+@container spoon-card (max-width:320px) { .spoon-form[layout="inline"] { gap:8px; } }
+@container spoon-card (max-width:200px) { .spoon-form[layout="inline"] { grid-template-columns:minmax(0,1fr); } }
+
+.spoon-form { position:relative; }

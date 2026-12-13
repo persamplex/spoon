@@ -1,0 +1,252 @@
+/* Match the app shell insets only while this Home panel is mounted. */
+body:has(#home-panel .spoon-playground) { place-items: start center; }
+spoon-grid[layout="sidebar"]:has(.spoon-playground) {
+  --playground-content-height: max(0px, calc(var(--playground-visible-height, 100dvh)
+    - var(--sidebar-viewport-top, var(--padding-page)) - var(--spoon-dock-reserve, 64px)));
+  block-size: var(--playground-content-height);
+  grid-template-rows: minmax(0,1fr);
+}
+spoon-grid[layout="sidebar"] > #home-panel:has(.spoon-playground) {
+  block-size: 100%;
+  min-block-size: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  align-items: stretch;
+  container-type: size;
+  gap: var(--spoon-space-1);
+  padding: var(--spoon-space-1);
+}
+#home-panel:has(.spoon-playground) :is(.spoon-section-content, [data-section-body]) {
+  display: grid;
+  grid-template-rows: minmax(0,1fr);
+  min-block-size: 0;
+}
+spoon-grid:has(.spoon-playground) > spoon-navbar[orientation="vertical"] {
+  max-block-size: var(--playground-content-height);
+  overflow-y: auto;
+}
+.spoon-playground {
+  inline-size: min(100%, 46rem);
+  min-inline-size: 0;
+  margin-inline: auto;
+  min-block-size: 0;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto auto;
+  text-align: start;
+  --playground-rim: color-mix(in srgb,var(--accent) 21%,transparent);
+  --playground-inset: color-mix(in srgb,var(--bg) 42%,transparent);
+  --playground-control-height: 38px;
+  padding: var(--spoon-space-1);
+  border: 1px solid var(--playground-rim);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 1px color-mix(in srgb,var(--ink) 7%,transparent);
+}
+.playground-form.spoon-form {
+  min-inline-size: 0;
+  min-block-size: 0;
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+  gap: var(--spoon-space-1);
+}
+.playground-toolbar, .playground-heading, .playground-model, .playground-model-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spoon-space-1);
+  min-inline-size: 0;
+}
+.playground-toolbar { justify-content: space-between; }
+.playground-heading h2, .playground-heading p, .playground-empty p { margin: 0; }
+.playground-heading h2 { font-size: 1rem; }
+.playground-heading p, .playground-empty p { font-size: .8125rem; color: var(--muted); }
+.spoon-playground svg {
+  display: block;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.playground-icon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--playground-rim);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb,var(--accent) 8%,transparent);
+  color: var(--accent);
+}
+.playground-model {
+  gap: var(--spoon-space-2);
+  font-size: .875rem;
+  color: var(--muted);
+}
+.playground-model-picker {
+  --spoon-option-picker-trigger-inset: var(--spoon-space-1);
+  position: relative;
+  min-inline-size: 0;
+  inline-size: min(100%, 18rem);
+}
+.playground-model-picker .spoon-option-picker-trigger {
+  min-block-size: var(--playground-control-height);
+  min-inline-size: 0;
+  padding-inline: var(--spoon-option-picker-trigger-inset);
+  border-color: var(--playground-rim);
+  border-radius: var(--radius-card);
+  background: var(--playground-inset);
+  font-size: .875rem;
+}
+.playground-model-picker .spoon-option-picker-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spoon-playground .playground-send,
+.spoon-playground spoon-button > .playground-reset {
+  white-space: nowrap;
+  block-size: var(--playground-control-height);
+  min-inline-size: 44px;
+  padding-inline: var(--spoon-space-1);
+  font-size: .875rem;
+}
+.spoon-playground spoon-button > .playground-reset {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--playground-rim);
+  box-shadow: none;
+}
+.spoon-playground button:disabled {
+  opacity: .48;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.playground-history {
+  display: grid;
+  align-content: start;
+  min-block-size: 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+  padding: var(--spoon-space-1);
+  border: 1px solid var(--playground-rim);
+  border-radius: var(--radius-card);
+  background: var(--playground-inset);
+}
+.playground-history:focus-visible { outline-offset: -2px; }
+.playground-history:has(.playground-empty:not([hidden])) { align-content: safe center; }
+.playground-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--spoon-space-1);
+  text-align: center;
+}
+.playground-empty[hidden] { display: none; }
+.playground-thread {
+  display: grid;
+  gap: var(--spoon-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.playground-message {
+  justify-self: start;
+  max-inline-size: min(86%, 38rem);
+  padding: var(--spoon-space-1) var(--spoon-space-2);
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.playground-message[data-role="user"] {
+  justify-self: end;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.playground-message :is(p, pre) { margin: 0; font: inherit; white-space: inherit; }
+.playground-message .playground-message-label {
+  margin-block-end: var(--spoon-space-1);
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.playground-message .playground-turn-trace {
+  margin-block-start: 4px;
+  color: var(--muted);
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+.playground-composer {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--spoon-space-1);
+  padding: 4px var(--spoon-space-1);
+  border: 1px solid var(--playground-rim);
+  border-radius: var(--radius-card);
+  background: var(--playground-inset);
+  color: var(--muted);
+}
+.playground-composer:focus-within { border-color: var(--accent); }
+.playground-composer textarea {
+  block-size: var(--playground-control-height);
+  min-block-size: 0;
+  resize: none;
+  padding: var(--spoon-space-1) 0;
+  box-shadow: none;
+}
+.playground-composer textarea:is(:focus,:hover) { box-shadow: none; }
+.playground-composer textarea:active { transform: none; }
+.spoon-playground .playground-send {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--playground-rim);
+  box-shadow: none;
+}
+.spoon-playground .playground-send:not(:disabled) {
+  color: var(--bg);
+  background: var(--accent);
+}
+.spoon-playground .playground-send svg { inline-size: 1rem; block-size: 1rem; }
+.spoon-playground > p {
+  margin: 4px 0 0;
+  font-size: .8125rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.spoon-playground [data-status]:empty { position: absolute; }
+@media (max-width: 39rem), (pointer: coarse) {
+  .spoon-playground { --playground-control-height: 44px; }
+}
+@media (max-width: 39rem) {
+  .playground-toolbar { gap: var(--spoon-space-1); }
+  .playground-model-picker { inline-size: 100%; }
+  .playground-model { gap: var(--spoon-space-1); }
+  .playground-message { max-inline-size: 93%; }
+}
+@container spoon-card (max-width: 260px) {
+  .playground-heading .playground-icon-tile, .playground-composer > svg { display: none; }
+  .playground-composer { grid-template-columns: minmax(0,1fr) auto; }
+}
+@container spoon-card (max-height: 390px) {
+  .playground-heading p { display: none; }
+  .spoon-playground > p { margin-block-start: 4px; font-size: .75rem; }
+}
+@container spoon-card (max-height: 255px) {
+  .playground-form.spoon-form {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto minmax(0,1fr) auto;
+  }
+  .playground-heading, .playground-model-label svg { display: none; }
+  .playground-model { grid-area: 1 / 1; }
+  .playground-toolbar { grid-area: 1 / 2; }
+  .playground-history, .playground-composer { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spoon-playground :is(button, select, textarea) {
+    transition: none !important;
+    transform: none !important;
+  }
+}

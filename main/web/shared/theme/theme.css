@@ -1,0 +1,56 @@
+/* Spoon Ocean: shared design tokens and primitives. */
+:root {
+  color-scheme: dark;
+  /* One length keeps both corner axes circular; the browser clamps tiny boxes. */
+  --radius-card: clamp(8px, 4cqi, 16px);
+  --radius-control: 6px;
+  --radius-default: clamp(6px, 3cqi, 10px);
+  --spoon-space-1: 8px;
+  --spoon-space-2: 16px;
+  --spoon-space-3: 24px;
+  --padding-default: var(--spoon-space-2);
+  --padding-page: var(--spoon-space-3);
+  --padding-card: 32px;
+  --glow: #166d9b;
+  --glow2: #39a9a0;
+  --ink: #f0fbff;
+  --muted: #badbe4;
+  --accent: #a4ecff;
+}
+@supports (width:1cqi) {
+  :root { --radius-control:clamp(4px,2.4cqi,8px); }
+}
+:where(:root,[data-appearance-preview]) {
+  --bg:#04111e;
+  --bg:color-mix(in srgb,var(--appearance-bg,#04111e),var(--appearance-shade,black) var(--appearance-mix,0%));
+}
+* { box-sizing:border-box; }
+body { margin:0; min-height:100svh; display:grid; place-items:center; padding:var(--padding-page); font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); transition:background .35s,color .35s; }
+html[data-appearance-starting] body { transition:none; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+
+
+:root { --card-width: 480px; --card-height: 480px; }
+
+/* Hide scrollbar chrome while preserving scrolling and keyboard access. */
+*, *::before, *::after { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+/* Shared padding primitive; explicit component overrides are allowed. */
+:where(button, input:not([type=checkbox]):not([type=radio]), select, textarea, [data-padding]) { padding:var(--padding, var(--padding-default)); }
+[data-padding="none"] { padding:0; }
+
+/* Remove the browser's transient tap overlay, not focus or selected state. */
+@media (hover:none) and (pointer:coarse) {
+  :where(button, a[href], [role="button"], summary, select,
+    input:is([type="checkbox"],[type="radio"],[type="button"],[type="submit"]),
+    label:has(> input:is([type="checkbox"],[type="radio"]))) {
+    -webkit-tap-highlight-color:transparent;
+  }
+  :where(button, a[href], summary, .device-row[role="button"] > .device-heading,
+    label:has(> input:is([type="checkbox"],[type="radio"]))) {
+    -webkit-user-select:none;
+    user-select:none;
+  }
+}

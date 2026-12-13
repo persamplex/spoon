@@ -1,0 +1,27 @@
+<spoon-page>
+  <spoon-grid center layout="sidebar" motion="sync">
+    <spoon-navbar orientation="vertical" local='[["Theme","M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1.2-2.4 1.5 1.5 0 0 1 1.2-2.4H18a3 3 0 0 0 3-3c0-5.6-4-10.2-9-10.2Z M7.5 11h.01 M10 7.5h.01 M14 7.5h.01 M17 11h.01"]]'></spoon-navbar>
+    <spoon-card id="settings-panel" valign="top">
+      <header class="spoon-section-heading"></header>
+      <section class="spoon-section-content theme-editor" aria-label="Theme settings">
+        <fieldset class="theme-palettes"><legend>Palettes</legend><div class="theme-choices" data-palette-options></div></fieldset>
+        <div class="theme-brightness" data-brightness></div>
+        <section class="theme-preview" data-appearance-preview aria-label="Live preview">
+          <h2>Live preview</h2>
+          <spoon-card align="left">
+            <p class="theme-preview-label">Spoon · Sample card</p>
+            <p data-preview-palette>Ocean</p>
+            <div class="theme-preview-rule" aria-hidden="true"></div>
+          </spoon-card>
+        </section>
+        <div class="theme-actions">
+          <div class="spoon-card-actions">
+            <spoon-button variant="panel" data-theme-action="apply">Apply</spoon-button>
+            <spoon-button variant="panel" data-theme-action="reset">Reset</spoon-button>
+          </div>
+        </div>
+      </section>
+    </spoon-card>
+  </spoon-grid>
+</spoon-page>
+<spoon-navbar sign-out active="settings"></spoon-navbar>

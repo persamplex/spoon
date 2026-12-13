@@ -1,0 +1,27 @@
+/* Shared native controls, resets and spacing for the toolbar and Studio. */
+:root {
+  color-scheme: dark;
+  --ink: #f0fbff;
+  --accent: #a4ecff;
+  --accent-hover: #c4f4ff;
+  --spoon-space-1: .25rem;
+  --spoon-space-2: .5rem;
+  --spoon-space-3: .75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+body { margin: 0; }
+
+button {
+  min-block-size: 2rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

@@ -1,0 +1,63 @@
+<section class="spoon-api" aria-label="API setup">
+  <div class="api-setup">
+    <section class="api-block" aria-labelledby="api-connection-title">
+      <h2 id="api-connection-title">Connection</h2>
+      <div class="api-row">
+        <dl class="api-connection api-row-main">
+          <dt>Base URL</dt>
+          <dd><code data-api-base dir="ltr"></code></dd>
+        </dl>
+        <div class="spoon-card-actions">
+          <spoon-button variant="panel" data-api-copy-base>Copy URL</spoon-button>
+        </div>
+      </div>
+      <p class="api-help">Keep the published site tab open.</p>
+    </section>
+    <section class="api-block api-models-paused" aria-labelledby="api-models-title">
+      <h2 id="api-models-title">Models</h2>
+      <p class="api-help">The model list is paused here. Use <code>GET /v1/models</code> to find model IDs.</p>
+    </section>
+  </div>
+
+  <section class="api-block" aria-labelledby="api-keys-title">
+    <header class="api-row">
+      <h2 id="api-keys-title">API keys</h2>
+      <p class="api-help" data-api-empty hidden>No keys yet.</p>
+    </header>
+    <form class="api-create spoon-form" align="left" layout="inline" data-api-form>
+      <div>
+        <label for="api-key-name">Key name</label>
+        <input id="api-key-name" class="spoon-panel-input" name="label" placeholder="e.g. Local test client" maxlength="48" autocomplete="off" required>
+      </div>
+      <button type="submit" class="spoon-panel-submit"><span class="spoon-panel-inner">Create key</span></button>
+    </form>
+    <section class="api-secret spoon-card-stack" data-api-secret hidden aria-label="New API key">
+      <strong>Copy this key now. It cannot be shown again.</strong>
+      <code data-api-token dir="ltr"></code>
+      <div class="spoon-card-actions">
+        <spoon-button variant="panel" data-api-copy>Copy key</spoon-button>
+        <spoon-button variant="panel" data-api-dismiss>Hide key</spoon-button>
+      </div>
+    </section>
+    <ul class="api-list" data-api-keys></ul>
+    <div class="api-key-error" data-api-key-error hidden>
+      <p class="api-help" role="status">Could not load API keys.</p>
+      <spoon-button variant="panel" data-api-retry>Retry</spoon-button>
+    </div>
+  </section>
+  <p data-api-status role="status"></p>
+  <details class="api-example">
+    <summary>Example &amp; limits</summary>
+    <p>Use a Bearer key for <code>GET /v1/models</code> and <code>POST /v1/chat/completions</code>. One text user message (up to 600 characters and 2,400 UTF-8 bytes). No streaming, tool calls, or request history. The reply comes from the current conversation in Studio.</p>
+    <pre><code data-api-example></code></pre>
+  </details>
+  <dialog class="api-revoke" aria-labelledby="api-revoke-title">
+    <h3 id="api-revoke-title">Revoke API key?</h3>
+    <p>Clients using <strong data-api-revoke-name></strong> will lose access immediately.</p>
+    <p class="api-help" data-api-revoke-status role="status"></p>
+    <div class="spoon-card-actions">
+      <spoon-button variant="panel" data-api-cancel>Cancel</spoon-button>
+      <spoon-button variant="panel" data-api-revoke-confirm>Revoke key</spoon-button>
+    </div>
+  </dialog>
+</section>

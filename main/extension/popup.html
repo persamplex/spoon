@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spoon</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="popup-header">
+      <h1>Quick setup</h1>
+      <p class="connection-badge" role="status" data-state="checking">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-label">Checking…</span>
+      </p>
+    </header>
+    <section class="site" aria-labelledby="current-site-label">
+      <h2 id="current-site-label">Current site</h2>
+      <p id="site-origin">Checking tab…</p>
+      <p id="site-status" role="status"></p>
+    </section>
+    <section id="studio-family" hidden aria-labelledby="studio-family-title">
+      <h2 id="studio-family-title">Site access</h2>
+      <p id="studio-family-text"></p>
+      <p>This is a one-time permission. It does not switch sessions.</p>
+      <div class="actions"><button id="studio-family-allow" type="button">Allow site access</button>
+      <button id="studio-family-later" type="button">Not now</button></div>
+    </section>
+    <section id="studio-sessions" hidden aria-labelledby="studio-sessions-title">
+      <div class="session-header">
+        <h2 id="studio-sessions-title">Saved sessions</h2>
+        <button id="studio-add" type="button" aria-expanded="false" aria-controls="studio-add-form">Add session</button>
+      </div>
+      <p id="studio-sessions-empty">No saved sessions yet.</p>
+      <ul id="studio-session-list"></ul>
+      <form id="studio-add-form" hidden>
+        <label for="studio-session-name">Session name</label>
+        <input id="studio-session-name" maxlength="40" required autocomplete="off">
+        <p id="studio-add-note" hidden>Save drafts first. This opens a clean session on the site.</p>
+        <div class="actions">
+          <button id="studio-save-session" type="submit"></button>
+          <button id="studio-cancel-add" type="button">Cancel</button>
+        </div>
+      </form>
+      <div id="studio-delete-confirm" hidden role="group" aria-labelledby="studio-delete-label">
+        <p id="studio-delete-label"></p>
+        <div class="actions">
+          <button id="studio-delete-session" type="button">Delete session</button>
+          <button id="studio-cancel-delete" type="button">Cancel</button>
+        </div>
+      </div>
+    </section>
+    <button id="studio-action" type="button" hidden></button>
+  </main>
+  <script src="popup.js"></script>
+  <script type="module" src="quick-setup.js"></script>
+</body>
+</html>

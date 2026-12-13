@@ -1,0 +1,49 @@
+<section class="spoon-playground" aria-label="Model Playground">
+  <form class="playground-form spoon-form">
+    <header class="playground-toolbar">
+      <div class="playground-heading">
+        <span class="playground-icon-tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
+        </span>
+        <div><h2>Chat</h2><p>Try a published model.</p></div>
+      </div>
+      <spoon-button variant="panel">
+        <button type="button" class="playground-reset" data-reset data-playground-reset disabled title="Clear the panel chat only">
+          <span class="spoon-panel-inner">Reset chat</span>
+        </button>
+      </spoon-button>
+    </header>
+
+    <div class="playground-model">
+      <span class="playground-model-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h.01m6 0h.01M9 16h6M12 2v3"/></svg>
+        Model
+      </span>
+      <div class="playground-model-picker"></div>
+    </div>
+
+    <div class="playground-history" tabindex="0" role="region" aria-label="Conversation">
+      <div class="playground-empty" data-empty>
+        <span class="playground-icon-tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.1a7.5 7.5 0 1 1 13.5-4.4Z"/><path d="M9 12h6"/></svg>
+        </span>
+        <strong>Start a conversation</strong>
+        <p>Send a message to your selected model.</p>
+      </div>
+      <ol class="playground-thread" data-thread data-playground-chat role="log" aria-live="polite" aria-label="Messages"></ol>
+    </div>
+
+    <div class="playground-composer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1Zm10-13 3 3"/></svg>
+      <textarea class="spoon-panel-input" name="prompt" aria-label="Message" placeholder="Write a message…" rows="2" maxlength="600" required></textarea>
+      <button class="spoon-panel-submit playground-send" type="submit" disabled>
+        <span class="spoon-panel-inner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 9.6 14.4M22 2l-7.8 20-4.6-7.6L2 9.8 22 2Z"/></svg>
+          Send
+        </span>
+      </button>
+    </div>
+  </form>
+  <p data-status role="status"></p>
+  <p data-trace hidden>Trace ID: <code></code></p>
+</section>

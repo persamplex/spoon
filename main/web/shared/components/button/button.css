@@ -1,0 +1,44 @@
+@import url("./nebula.css");
+@import url("./panel-ghost.css");
+/* From Uiverse.io by iZOXVL - https://uiverse.io/iZOXVL/wise-goat-75
+MIT License, Copyright (c) iZOXVL (Armando VL) */
+spoon-button > :is(a,button) {
+  padding: var(--padding, var(--padding-default)) calc(var(--padding-default) * 2);
+  border: 2px solid #20465a;
+  background-color: #123b50;
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: var(--radius, var(--radius-control));
+  transition: all 0.4s ease !important;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  font-weight: bold;
+}
+spoon-button > :is(a,button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(164, 236, 255, 0.25) 0%,
+    transparent 70%
+  );
+  transform: scale(0);
+  transition: transform 0.5s ease !important;
+}
+spoon-button > :is(a,button):hover::after {
+  transform: scale(4);
+}
+spoon-button > :is(a,button):hover {
+  border-color: #397c99;
+  background: #194b63;
+}
+
+spoon-button { display:inline-grid; }
+
+spoon-button { min-inline-size:0; max-inline-size:100%; }
+@container spoon-card (max-width: 320px) {
+  spoon-button > :is(a,button) { padding:clamp(8px,4cqi,15px) clamp(12px,7cqi,30px); font-size:clamp(14px,5cqi,19px); white-space:normal; overflow-wrap:anywhere; }
+}

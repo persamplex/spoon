@@ -1,0 +1,35 @@
+.home-section-state {
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  color:var(--muted);
+  font-size:.8rem;
+}
+.home-section-state button {
+  padding:4px 8px; border:1px solid currentColor; border-radius:var(--radius-control);
+  background:transparent; color:var(--accent); font:inherit; cursor:pointer;
+}
+
+/* Home's fixed-size rail is a sibling of the changing panel, not its height. */
+spoon-grid[layout="sidebar"]:has(> #home-panel) > spoon-navbar[orientation="vertical"] {
+  align-self: start;
+  block-size: max-content;
+}
+@media (max-height: 480px) {
+  spoon-grid[layout="sidebar"]:has(> #home-panel) > spoon-navbar[orientation="vertical"] {
+    max-block-size: max(0px, calc(100dvh - var(--sidebar-viewport-top, var(--padding-page))
+      - var(--spoon-dock-reserve, 64px)));
+    overflow-y: auto;
+  }
+}
+@media (min-width: 621px) and ((min-height: 481px) or (pointer: fine)) {
+  spoon-grid[layout="sidebar"]:has(> #home-panel) {
+    --home-available-height: max(0px, calc(100dvh - var(--padding-page) - var(--spoon-dock-reserve, 64px)));
+    grid-template-rows: var(--home-available-height);
+  }
+  spoon-grid[layout="sidebar"] > #home-panel:not(:has(.spoon-playground)) {
+    align-self: center;
+    block-size: min(var(--card-height), var(--home-available-height));
+  }
+}

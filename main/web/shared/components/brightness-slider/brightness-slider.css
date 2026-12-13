@@ -1,0 +1,70 @@
+/*
+From Uiverse.io by seyed-mohsen-mousavi - https://uiverse.io/seyed-mohsen-mousavi/chatty-frog-63
+MIT License, Copyright (c) seyed-mohsen-mousavi (SEYED)
+See brightness-slider.js in this directory for the full MIT license notice.
+*/
+.spoon-brightness-slider {
+  --spoon-brightness-track:rgb(82,82,82);
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:100%;
+  cursor:pointer;
+}
+.spoon-brightness-slider > input {
+  appearance:none;
+  /* Keep the original bottom-to-top visual with native keys and hit bounds. */
+  writing-mode:vertical-lr;
+  direction:rtl;
+  box-sizing:border-box;
+  width:50px;
+  max-width:100%;
+  height:var(--spoon-brightness-slider-length,128px);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  overflow:hidden;
+  cursor:inherit;
+  background:linear-gradient(to top,#fff 0 var(--spoon-brightness-level),var(--spoon-brightness-track) var(--spoon-brightness-level) 100%);
+  transition:width .1s;
+}
+.spoon-brightness-slider > input::-webkit-slider-thumb {
+  appearance:none;
+  width:0;
+  height:0;
+}
+.spoon-brightness-slider > input::-moz-range-thumb {
+  width:0;
+  height:0;
+  border:0;
+  border-radius:0;
+}
+.spoon-brightness-slider > input:focus-visible {
+  outline:2px solid var(--accent,currentColor);
+  outline-offset:3px;
+}
+.spoon-brightness-slider > svg {
+  position:absolute;
+  bottom:15px;
+  width:25px;
+  height:25px;
+  /* One glyph follows contrast on either side of the fill without a state change. */
+  color:#fff;
+  mix-blend-mode:difference;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .spoon-brightness-slider > input { transition-duration:0s; }
+}
+@media (forced-colors:active) {
+  .spoon-brightness-slider > input {
+    forced-color-adjust:none;
+    border:1px solid CanvasText;
+    background:linear-gradient(to top,Highlight 0 var(--spoon-brightness-level),Canvas var(--spoon-brightness-level) 100%);
+  }
+  .spoon-brightness-slider > input:focus-visible { outline-color:Highlight; }
+  .spoon-brightness-slider > svg { color:CanvasText; mix-blend-mode:normal; }
+}

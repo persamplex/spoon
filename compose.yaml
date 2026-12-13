@@ -1,0 +1,17 @@
+services:
+  web:
+    image: python:3.12-alpine
+    container_name: hello-world
+    working_dir: /app
+    command: ["python", "-u", "code/reload.py"]
+    volumes:
+      - ./main:/app
+    ports:
+      - "127.0.0.1:19501:8000"
+    restart: unless-stopped
+    init: true
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Password is required}
+    labels:
+      org.opencontainers.image.version: "0.0.4"

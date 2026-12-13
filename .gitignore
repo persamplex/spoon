@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+/main/database/*
+!/main/database/.gitkeep
+
+.env

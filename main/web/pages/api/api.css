@@ -1,0 +1,87 @@
+.spoon-api {
+  --api-action-height: 32px;
+  --api-tight-gap: calc(var(--spoon-space-1) / 2);
+  --api-rule: color-mix(in srgb,var(--accent) 17%,transparent);
+  --api-button-fill: color-mix(in srgb,var(--ink) 8%,transparent);
+  --api-button-radius: var(--radius-default);
+  inline-size:100%;
+  min-inline-size:0;
+  display:grid;
+  gap:var(--spoon-space-1);
+  text-align:start;
+  font-size:.875rem;
+  line-height:1.35;
+}
+.spoon-api :is(h2,h3,p,dl,dd,ul,pre) { margin:0; }
+.spoon-api h2 { font-size:.9375rem; }
+.spoon-api code { overflow-wrap:anywhere; }
+.api-setup { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:var(--spoon-space-1); align-items:stretch; }
+
+.api-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--spoon-space-1); }
+.api-row-main { flex:1 1 7rem; min-inline-size:0; overflow-wrap:anywhere; }
+.api-connection dt, .api-help, .api-secondary, .api-create label { color:var(--muted); font-size:.8125rem; }
+.api-secondary { display:block; }
+.api-list { list-style:none; padding:0; }
+.api-list li:not(:first-child) { margin-block-start:var(--spoon-space-1); padding-block-start:var(--spoon-space-1); border-block-start:1px solid color-mix(in srgb,var(--accent) 17%,transparent); }
+.spoon-api :is([data-api-status],[data-api-revoke-status],.api-list):empty { display:none; }
+.api-create.spoon-form { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:end; gap:var(--spoon-space-1); max-inline-size: min(100%,26rem); font-size:inherit; }
+.api-create > div { min-inline-size:0; display:grid; gap:var(--api-tight-gap); }
+.api-secret { padding:var(--spoon-space-1); border:1px solid var(--accent); border-radius:var(--radius-default); }
+.api-secret[hidden] { display:none; }
+.api-secret code { user-select:all; }
+.api-example summary { width:fit-content; cursor:pointer; font-size:.8125rem; font-weight:650; }
+.api-example p { margin-block-start:var(--spoon-space-1); }
+.api-example pre { padding-block-start:var(--spoon-space-1); white-space:pre-wrap; overflow-wrap:anywhere; }
+.api-revoke { width:min(calc(100vw - 32px),25rem); color:var(--ink); background:var(--panel,#102734); border:1px solid var(--accent); border-radius:var(--radius-default); padding:var(--spoon-space-2); }
+.api-revoke p { margin-block:var(--spoon-space-1); }
+.api-revoke::backdrop { background:#0008; }
+
+.spoon-api .api-block {
+  min-inline-size:0;
+  display:grid;
+  align-content:start;
+  gap:var(--api-tight-gap);
+  border:1px solid var(--api-rule);
+  border-radius:var(--radius-card);
+  padding:var(--spoon-space-1);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--ink) 7%,transparent);
+}
+.spoon-api .api-models-paused {
+  background:color-mix(in srgb,var(--bg) 62%,transparent);
+  box-shadow:none;
+}
+.spoon-api :is(spoon-button[variant="panel"] > button,.api-create.spoon-form > button) {
+  block-size:var(--api-action-height);
+  min-inline-size:var(--api-action-height);
+  inline-size:max-content;
+  max-inline-size:100%;
+  padding:0 var(--spoon-space-1);
+  border:1px solid var(--api-rule);
+  border-radius:var(--api-button-radius);
+  background:var(--api-button-fill);
+  box-shadow:none;
+  font-size:.8125rem;
+  white-space:nowrap;
+}
+.spoon-api :is(spoon-button[variant="panel"] > button,.api-create.spoon-form > button):hover:not(:disabled) {
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  box-shadow:none;
+}
+.spoon-api .api-create.spoon-form > button {
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,transparent);
+}
+.api-create .spoon-panel-input { block-size:var(--api-action-height); }
+.api-key-error { display:flex; flex-wrap:wrap; align-items:center; gap:var(--spoon-space-1); }
+.api-key-error[hidden] { display:none; }
+.api-connection dd, .api-connection code { min-inline-size:0; }
+.spoon-api [data-api-base] {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media (max-width:620px), (pointer:coarse) {
+  .spoon-api { --api-action-height:44px; }
+  .api-create .spoon-panel-input { font-size:1rem; }
+}

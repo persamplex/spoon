@@ -1,0 +1,119 @@
+/* From Uiverse.io by Zamora1998 - https://uiverse.io/Zamora1998/giant-dragonfly-16
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid), Zamora1998 */
+spoon-navbar {
+  position:fixed; bottom:max(8px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); z-index:900;
+  width:max-content; max-width:calc(100vw - 24px); height:auto;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:5px 8px; border-radius:50px;
+  background:color-mix(in srgb,var(--bg) 75%,var(--glow)); color:var(--ink);
+}
+.spoon-nav-items { display:flex; align-items:center; gap:8px; min-width:0; }
+.spoon-nav-item {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  width:36px; height:36px; flex-shrink:0; box-sizing:border-box;
+  background:color-mix(in srgb,var(--bg) 85%,var(--glow));
+  color:var(--ink); padding:10px; border:0; border-radius:50%;
+  cursor:pointer; text-decoration:none; transition:background-color .2s,color .2s !important;
+}
+.spoon-nav-item:hover { background:color-mix(in srgb,var(--bg) 45%,var(--glow)); }
+.spoon-nav-item input { position:absolute; width:1px; height:1px; opacity:0; }
+.spoon-nav-item svg { width:100%; height:100%; flex-shrink:0; }
+.spoon-nav-item:has(input:checked) { background:var(--glow); color:var(--ink); }
+.spoon-nav-item input:checked + svg { color:var(--ink); }
+.spoon-nav-item:focus-visible,.spoon-nav-item:has(input:focus-visible) { outline:2px solid var(--accent); }
+body:has(spoon-navbar) { padding-bottom:64px; }
+.spoon-nav-item::after {
+  content:attr(data-hint);
+  position:absolute; bottom:calc(100% + 8px); left:50%;
+  transform:translate(-50%,4px); opacity:0;
+  pointer-events:none; white-space:nowrap;
+  padding:6px 10px; border-radius:6px;
+  background:color-mix(in srgb,var(--bg) 75%,var(--glow));
+  color:var(--ink); font-size:12px; font-weight:500;
+  box-shadow:0 0 16px color-mix(in srgb,var(--glow) 25%,transparent);
+  transition:opacity .2s ease,transform .2s ease !important;
+}
+.spoon-nav-item:focus-visible::after, .spoon-nav-item:has(input:focus-visible)::after {
+  opacity:1; transform:translate(-50%,0);
+}
+@media (hover:hover) and (pointer:fine) {
+  /* Phones can keep :hover after a tap; only real hover should show a hint. */
+  .spoon-nav-item:hover::after { opacity:1; transform:translate(-50%,0); }
+}
+
+spoon-navbar[orientation="vertical"] {
+  position:relative; inset:auto; transform:none; z-index:auto;
+  width:max-content; max-width:100%; height:100%;
+  flex-direction:column; justify-content:flex-start;
+  padding:8px 5px; border-radius:50px;
+}
+spoon-navbar[orientation="vertical"] .spoon-nav-items { flex-direction:column; }
+/* The sidebar has its own hint placement; the fixed bottom bar keeps its original motion. */
+spoon-navbar[orientation="vertical"] .spoon-nav-item::after {
+  inset:auto calc(100% + 8px) auto auto;
+  top:50%;
+  z-index:1;
+  transform:translate(4px,-50%);
+}
+spoon-navbar[orientation="vertical"] .spoon-nav-item:is(:hover,:focus-visible,:has(input:focus-visible))::after {
+  transform:translate(0,-50%);
+}
+/* The centered sidebar layout has no left gutter for labels at narrower widths. */
+@media (max-width:960px) {
+  spoon-navbar[orientation="vertical"] .spoon-nav-item::after {
+    right:auto;
+    left:calc(100% + 8px);
+    transform:translate(-4px,-50%);
+  }
+}
+
+.spoon-nav-placeholder { cursor:default; }
+.spoon-nav-placeholder:hover { background:color-mix(in srgb,var(--bg) 85%,var(--glow)); }
+.spoon-nav-placeholder::after { display:none; }
+
+.spoon-nav-item[aria-pressed="true"] { background:var(--glow); color:var(--ink); }
+
+@media (max-width:620px), (max-height:480px) and (pointer:coarse) {
+  /* Keep the scroll reserve constant while Android's safe inset changes. */
+  :root { --spoon-dock-reserve:calc(68px + env(safe-area-max-inset-bottom,env(safe-area-inset-bottom,0px))); }
+  body:has(spoon-navbar:not([orientation="vertical"])) { padding-block-end:var(--spoon-dock-reserve); }
+  spoon-navbar:not([orientation="vertical"]) {
+    bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+  }
+  spoon-navbar {
+    gap:3px; padding:4px;
+    max-width:calc(100vw - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right)));
+  }
+  spoon-navbar .spoon-nav-items { gap:3px; }
+  spoon-navbar .spoon-nav-item { width:44px; height:44px; padding:13px; }
+  spoon-navbar[orientation="vertical"] {
+    position:sticky;
+    top:var(--sidebar-viewport-top,max(10px,env(safe-area-inset-top)));
+    height:auto; z-index:2;
+    padding:4px;
+  }
+  @media (max-height:420px) {
+    spoon-navbar[orientation="vertical"] {
+      max-height:calc(100dvh - var(--sidebar-viewport-top,max(10px,env(safe-area-inset-top))) - var(--spoon-dock-reserve));
+      overflow-y:auto;
+      padding-block:3px;
+    }
+    spoon-navbar[orientation="vertical"] .spoon-nav-items { gap:2px; }
+  }
+  @media (hover:none) {
+    spoon-navbar[orientation="vertical"] .spoon-nav-item::after { display:none; }
+  }
+  /* The page shows through a single Ocean tint with a quiet glass edge. */
+  spoon-navbar {
+    background:color-mix(in srgb,var(--bg) 72%,transparent);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 15%,transparent);
+  }
+  @media (prefers-reduced-transparency:reduce) {
+    spoon-navbar {
+      background:color-mix(in srgb,var(--bg) 75%,var(--glow));
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+  }
+}

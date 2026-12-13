@@ -1,0 +1,8 @@
+.spoon-breadcrumb { margin:0; font-size:clamp(22px,6cqi,30px); display:flex; align-items:baseline; flex-wrap:wrap; gap:.3em; line-height:1.15; }
+.spoon-breadcrumb-back { font:inherit; line-height:inherit; margin:0; color:var(--muted); background:none; border:0; padding:0; cursor:pointer; transition:color .2s ease; }
+.spoon-breadcrumb-back:hover { color:var(--accent); }
+.spoon-breadcrumb-trail { display:inline-flex; align-items:baseline; gap:.3em; flex-wrap:wrap; min-inline-size:0; }
+.spoon-breadcrumb-trail[hidden] { display:none!important; }
+.spoon-breadcrumb-part { display:inline-flex; align-items:baseline; gap:.3em; min-inline-size:0; }
+.spoon-breadcrumb-part > :first-child { color:var(--muted); }
+.spoon-breadcrumb-part > :last-child { min-inline-size:0; overflow-wrap:anywhere; }
